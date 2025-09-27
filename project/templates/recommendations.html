@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container my-5">
+  <h1 class="text-center mb-4">Recommended Places</h1>
+  {% if places %}
+  <div class="row g-4">
+    {% for place in places %}
+    <div class="col-sm-6 col-md-4 col-lg-3 d-flex">
+      <div class="card h-100 shadow-sm flex-fill">
+        <img src="{{ place.image_url }}" class="card-img-top" alt="{{ place.name }}">
+        <div class="card-body">
+          <h5 class="card-title">{{ place.name }}</h5>
+          <p class="card-text">{{ place.type }}</p>
+          <iframe src="{{ place.map_url }}"
+                  width="100%" height="200" style="border:0;"
+                  allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="text-center">No places found for your selection.</p>
+  {% endif %}
+</div>
+{% endblock %}

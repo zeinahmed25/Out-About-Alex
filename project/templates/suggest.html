@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container my-5">
+  <div class="text-center mb-4">
+    <h1 class="fw-bold">✨ Suggest a Place</h1>
+    <p class="lead">Know a cool spot in Alexandria? Share it with us and we might feature it!</p>
+  </div>
+
+  <div class="d-flex justify-content-center">
+    <div class="card p-4 shadow-lg" style="max-width: 500px; width: 100%;">
+      <form method="POST" action="/suggest">
+        <div class="mb-3">
+          <label for="place_name" class="form-label fw-semibold">Place Name</label>
+          <input type="text" class="form-control" id="place_name" name="place_name" placeholder="Place name" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="area" class="form-label fw-semibold">Area</label>
+          <input type="text" class="form-control" id="area" name="area" placeholder="e.g. Gleem, Stanley, Smouha..." required>
+        </div>
+
+        <div class="mb-3">
+          <label for="reason" class="form-label fw-semibold">Why do you love this place?</label>
+          <textarea class="form-control" id="reason" name="reason" rows="4" placeholder="Tell us what makes this place special..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Submit Suggestion</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
